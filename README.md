@@ -266,4 +266,4 @@ sudo nginx -t
 
 ## 📄 License
 
-This project is open source and available for personal and commercial use.
+Project URL - https://roadmap.sh/projects/static-site-server
