@@ -1,0 +1,26 @@
+#!/bin/bash
+
+
+KEY_PATH="$HOME/.ssh/nginx.pem"
+REMOTE_USER="ec2-user"
+REMOTE_HOST="54.92.212.13"
+REMOTE_DEST="/var/www/html/" 
+LOCAL_DIST="./*"
+
+echo "Deploying to EC2 Instance"
+
+chmod 400 $KEY_PATH
+
+
+rsync -avz --delete -e "ssh -i $KEY_PATH" $LOCAL_DIST $REMOTE_USER@$REMOTE_HOST:$REMOTE_DEST
+
+if [ $? -eq 0 ]; then
+    echo "Successful deployment"
+
+else
+    echo "Deployment Failed"
+
+fi 
+
+
+
